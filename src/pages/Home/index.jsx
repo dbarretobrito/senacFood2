@@ -10,20 +10,10 @@ import api from "../../services/api";
 
 export default function HomePage() {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const [recipes, setRecipes] = useState([]);
   const [loadingRecipes, setLoadingRecipes] = useState(true);
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
-
-  // 🔒 1) Protege a Home: se não tiver token, manda pro /login
-  useEffect(() => {
-    const token = localStorage.getItem("senacfood_token");
-    if (!token) {
-      console.log("🔒 Nenhum token encontrado — redirecionando para /login");
-      navigate("/login", { replace: true });
-    }
-  }, [navigate]);
 
   // 2) Scroll até recipes + foco na busca (se solicitado via state)
   useEffect(() => {

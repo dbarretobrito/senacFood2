@@ -49,15 +49,8 @@ export default function AIInsightModal({ isOpen, onClose, mode = "perfil" }) {
   useEffect(() => {
     if (!isOpen) return;
 
-    // 🔐 Usa o MESMO token do login/interceptor
-    const token = localStorage.getItem("senacfood_token");
-    if (!token) {
-      setError("Você precisa estar logado para ver as sugestões da IA.");
-      setData(null);
-      return;
-    }
-
     const endpoint = getEndpointFromMode(mode);
+    
 
     setLoading(true);
     setError("");

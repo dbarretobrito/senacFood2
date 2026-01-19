@@ -39,27 +39,10 @@ export default function Login() {
     setIsSubmitting(true);
 
     try {
-      const response = await api.post("/api/login", {
-        email,
-        password,
-      });
-
-      const data = response.data;
-
-      const token =
-        data.token ||
-        data.access_token ||
-        data?.data?.token ||
-        data?.data?.access_token;
-
-      if (!token) {
-        throw new Error("Resposta de login não retornou um token válido.");
-      }
-
-      localStorage.setItem("senacfood_token", token);
-      localStorage.setItem("senacfood_last_activity", Date.now().toString());
-
+      await api.get("/sanctum/csrf-cookie");
+      await api.post("api/login", { email, password });
       navigate("/");
+      
     } catch (error) {
       console.error("Erro ao fazer login:", error);
       setErrorMessage(

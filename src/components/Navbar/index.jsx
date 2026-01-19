@@ -16,6 +16,8 @@ import {
 } from "./styles";
 import AIInsightModal from "../AIInsightModal";
 
+import api from "../../services/api";
+
 export default function Navbar() {
   const [isAIOpen, setIsAIOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
@@ -92,10 +94,16 @@ export default function Navbar() {
     closeUserMenu();
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("senacfood_token");
-    navigate("/login", { replace: true });
-    closeUserMenu();
+  const handleLogout = async () => {
+    try{
+      await api.post("/api/logout");
+
+      navigate("/login", { replace: true });
+      closeUserMenu();
+    }catch(error){
+      console.error("Erro ao fazer logout: ", error);
+      navigate("/login", { replace: true });
+    }
   };
 
   return (
